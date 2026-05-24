@@ -1,0 +1,27 @@
+services:
+  coralsense-model:
+    build: .
+    shm_size: '15gb'
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/code:Z
+    working_dir: /code
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    group_add:
+      - video
+    security_opt:
+      - seccomp=unconfined
+    deploy:
+      resources:
+        limits:
+          memory: 24G
+    command: >
+      jupyter notebook 
+      --ip=0.0.0.0 
+      --port=8888 
+      --no-browser 
+      --NotebookApp.token='' 
+      /code
